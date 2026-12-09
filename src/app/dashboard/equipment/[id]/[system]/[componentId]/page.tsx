@@ -123,6 +123,8 @@ export default function ComponentDetailPage() {
           model: mainMasterComp.model,
           series: mainMasterComp.series,
           componentGroup: mainMasterComp.system,
+          size: mainUserComp.size || mainMasterComp.size,
+          details: mainMasterComp.details ?? null,
           id: mainUserComp.id,
           purchaseDate: toDate(mainUserComp.purchase_date),
           lastServiceDate: toNullableDate(mainUserComp.last_service_date),
@@ -237,7 +239,8 @@ export default function ComponentDetailPage() {
                     <p className="text-muted-foreground">System</p>
                     <p className="font-medium capitalize">{component.componentGroup}</p>
                 </div>
-                 <div><p className="text-muted-foreground">Size</p><p className="font-medium">N/A</p></div>
+                 <div><p className="text-muted-foreground">Size</p><p className="font-medium">{component.size || 'N/A'}</p></div>
+                 {component.details && <div className="md:col-span-2"><p className="text-muted-foreground">Details</p><p className="font-medium">{component.details}</p></div>}
                 <div>
                     <p className="text-muted-foreground">Purchase Date</p>
                     <p className="font-medium">{formatDate(component.purchaseDate ?? undefined)}</p>

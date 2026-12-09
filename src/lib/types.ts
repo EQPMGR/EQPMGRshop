@@ -25,6 +25,8 @@ export interface Component extends UserComponent {
   brand?: string;
   model?: string;
   series?: string;
+  /** Catalog part's extra specs beyond the fitting size (rider repo migration 026). */
+  details?: string | null;
   lifespanHours?: number | null;
   lifespanDistance?: number | null;
 }
@@ -39,6 +41,7 @@ export interface MasterComponent {
   lifespanHours?: number;
   lifespanDistance?: number;
   size?: string;
+  details?: string | null;
 }
 
 export interface UserComponent {
