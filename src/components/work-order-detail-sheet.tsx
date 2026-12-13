@@ -66,10 +66,13 @@ export function WorkOrderDetailSheet({
             .single();
 
           if (error || !data) {
+            // Usually the rider sold or gave the bike away (rider app: bike
+            // transfer, migration 029) or deleted it. Shops only see a bike while
+            // the rider who booked the job still owns it; the work order keeps
+            // the bike's name, brand and model.
             toast({
-              variant: 'destructive',
-              title: 'Error',
-              description: 'Could not find the equipment associated with this work order.',
+              title: 'Bike no longer on file',
+              description: "This customer no longer has this bike in EQPMGR (it may have been sold). The work order's details are kept.",
             });
             setEquipment(null);
           } else {
